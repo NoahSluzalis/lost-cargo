@@ -1,0 +1,195 @@
+
+#main-menu {
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: #090d11;
+}
+
+.menu-background {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(3, 7, 11, 0.35),
+            rgba(3, 7, 11, 0.85)
+        ),
+        url('../assets/images/menu/main-menu-background.png');
+
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.02);
+}
+
+.menu-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 10%,
+            rgba(0, 0, 0, 0.75) 100%
+        );
+}
+
+.menu-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-title {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.title-subtitle {
+    color: #a6afb6;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+}
+
+.game-title h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(55px, 9vw, 110px);
+    font-weight: 600;
+    letter-spacing: 12px;
+    color: #e8e8e8;
+
+    text-shadow: 0 5px 30px rgba(0, 0, 0, 0.9);
+}
+
+.title-description {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #a52e2e;
+    margin-top: 15px;
+}
+
+.menu-buttons {
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu-button {
+    width: 100%;
+    padding: 15px;
+
+    background: rgba(12, 18, 24, 0.85);
+    border: 1px solid rgba(180, 190, 200, 0.2);
+
+    color: #c9d0d5;
+    font-size: 12px;
+    letter-spacing: 3px;
+
+    transition: 0.2s ease;
+}
+
+.menu-button:hover {
+    background: rgba(165, 46, 46, 0.2);
+    border-color: #a52e2e;
+    color: white;
+    transform: translateX(4px);
+}
+
+.menu-button.primary {
+    background: #8f2727;
+    border-color: #a52e2e;
+    color: white;
+}
+
+.menu-button.primary:hover {
+    background: #b43737;
+}
+
+.menu-footer {
+    position: absolute;
+    bottom: 25px;
+    left: 35px;
+    right: 35px;
+
+    display: flex;
+    justify-content: space-between;
+
+    color: #66717a;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.settings-panel {
+    width: min(500px, 90%);
+    margin: auto;
+    padding: 45px;
+
+    background: rgba(12, 18, 24, 0.96);
+    border: 1px solid #35414b;
+}
+
+.settings-panel h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 32px;
+    letter-spacing: 5px;
+    margin-bottom: 35px;
+}
+
+.setting {
+    margin-bottom: 25px;
+}
+
+.setting label {
+    display: block;
+    color: #b7c0c7;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.setting input {
+    width: 85%;
+    accent-color: #a52e2e;
+}
+
+.setting span {
+    color: #a52e2e;
+    font-size: 12px;
+}
+
+.settings-panel p {
+    color: #aab2b9;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.settings-panel .menu-button {
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    .game-title h1 {
+        letter-spacing: 5px;
+    }
+
+    .title-subtitle,
+    .title-description {
+        letter-spacing: 2px;
+    }
+
+    .menu-footer {
+        left: 15px;
+        right: 15px;
+        font-size: 8px;
+    }
+}

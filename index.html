@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dead Freight - An Arctic survival horror adventure.">
+
+    <title>DEAD FREIGHT</title>
+
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/menu.css">
+    <link rel="stylesheet" href="styles/game.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="game-container">
+
+        <!-- MAIN MENU -->
+        <main id="main-menu" class="screen active">
+
+            <div class="menu-background"></div>
+            <div class="menu-overlay"></div>
+
+            <div class="menu-content">
+
+                <div class="game-title">
+                    <p class="title-subtitle">AN ARCTIC SURVIVAL HORROR EXPERIENCE</p>
+                    <h1>DEAD FREIGHT</h1>
+                    <p class="title-description">SOME THINGS SHOULD REMAIN LOST.</p>
+                </div>
+
+                <nav class="menu-buttons">
+                    <button id="play-button" class="menu-button primary">
+                        PLAY
+                    </button>
+
+                    <button id="settings-button" class="menu-button">
+                        SETTINGS
+                    </button>
+
+                    <button id="support-button" class="menu-button">
+                        SUPPORT DEVELOPMENT
+                    </button>
+
+                    <button id="github-button" class="menu-button">
+                        GITHUB
+                    </button>
+                </nav>
+
+                <div class="menu-footer">
+                    <span>DEAD FREIGHT</span>
+                    <span>VERSION 0.1.0</span>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- SETTINGS -->
+        <section id="settings-screen" class="screen">
+            <div class="settings-panel">
+                <h2>SETTINGS</h2>
+
+                <div class="setting">
+                    <label for="master-volume">MASTER VOLUME</label>
+                    <input type="range" id="master-volume" min="0" max="100" value="70">
+                    <span id="volume-value">70%</span>
+                </div>
+
+                <div class="setting">
+                    <label for="music-volume">MUSIC VOLUME</label>
+                    <input type="range" id="music-volume" min="0" max="100" value="60">
+                    <span id="music-value">60%</span>
+                </div>
+
+                <div class="setting">
+                    <label for="effects-volume">SOUND EFFECTS</label>
+                    <input type="range" id="effects-volume" min="0" max="100" value="80">
+                    <span id="effects-value">80%</span>
+                </div>
+
+                <button id="back-button" class="menu-button primary">
+                    BACK
+                </button>
+            </div>
+        </section>
+
+        <!-- SUPPORT -->
+        <section id="support-screen" class="screen">
+            <div class="settings-panel">
+                <h2>SUPPORT DEVELOPMENT</h2>
+
+                <p>
+                    DEAD FREIGHT is an independent horror game
+                    currently in development.
+                </p>
+
+                <p>
+                    Thank you for supporting the project.
+                </p>
+
+                <button id="support-back-button" class="menu-button primary">
+                    BACK
+                </button>
+            </div>
+        </section>
+
+        <!-- GAME SCREEN -->
+        <section id="game-screen" class="screen">
+            <div id="scene-container"></div>
+        </section>
+
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+
+</body>
+</html>

@@ -4,6 +4,7 @@ export function initializeMenu() {
     const screens = document.querySelectorAll(".screen");
 
     function showScreen(screenId) {
+
         screens.forEach(screen => {
             screen.classList.remove("active");
         });
@@ -12,12 +13,54 @@ export function initializeMenu() {
 
         if (target) {
             target.classList.add("active");
+            console.log("Screen changed to:", screenId);
+        } else {
+            console.error("Screen not found:", screenId);
         }
     }
 
-    // PLAY
-    document.getElementById("play-button").addEventListener("click", () => {
+    // PLAY BUTTON
+    const playButton = document.getElementById("play-button");
+
+    playButton.addEventListener("click", () => {
+        console.log("Starting DEAD FREIGHT...");
         showScreen("game-screen");
+
+        // Temporary opening screen until the brig is implemented.
+        document.getElementById("scene-container").innerHTML = `
+            <div style="
+                display: flex;
+                width: 100%;
+                height: 100%;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                background: #090d11;
+                color: #e5e5e5;
+                font-family: monospace;
+                text-align: center;
+            ">
+                <h1 style="letter-spacing: 8px;">DEAD FREIGHT</h1>
+                <p style="margin-top: 20px; color: #89939c;">
+                    INITIALIZING SHIP SYSTEMS...
+                </p>
+                <p style="margin-top: 10px; color: #a52e2e;">
+                    BRIG ENVIRONMENT COMING SOON
+                </p>
+                <button id="return-menu" style="
+                    margin-top: 35px;
+                    padding: 12px 30px;
+                    background: #8f2727;
+                    color: white;
+                    border: none;
+                    cursor: pointer;
+                ">RETURN TO MENU</button>
+            </div>
+        `;
+
+        document.getElementById("return-menu").addEventListener("click", () => {
+            showScreen("main-menu");
+        });
     });
 
     // SETTINGS
@@ -32,7 +75,10 @@ export function initializeMenu() {
 
     // GITHUB
     document.getElementById("github-button").addEventListener("click", () => {
-        window.open("https://github.com/NoahSluzalis", "_blank");
+        window.open(
+            "https://github.com/NoahSluzalis/lost-cargo",
+            "_blank"
+        );
     });
 
     // BACK BUTTONS
@@ -52,11 +98,15 @@ export function initializeMenu() {
     ];
 
     sliders.forEach(([sliderId, valueId]) => {
+
         const slider = document.getElementById(sliderId);
         const value = document.getElementById(valueId);
 
         slider.addEventListener("input", () => {
             value.textContent = slider.value + "%";
         });
+
     });
+
+    console.log("Main menu successfully loaded.");
 }

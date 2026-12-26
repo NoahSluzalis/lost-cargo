@@ -10,10 +10,19 @@ export function loadScene(scene) {
 
     const background = document.createElement("img");
 
-    background.src = scene.background;
-    background.alt = scene.name;
     background.classList.add("scene-background");
+    background.alt = scene.name;
     background.draggable = false;
+
+    background.onload = () => {
+        console.log("Background loaded successfully.");
+    };
+
+    background.onerror = () => {
+        console.error("Failed to load background:", scene.background);
+    };
+
+    background.src = scene.background;
 
     sceneContainer.appendChild(background);
 

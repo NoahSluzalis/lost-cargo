@@ -1,3 +1,4 @@
+import { startGame } from "../engine/game.js";
 
 export function initializeMenu() {
 
@@ -20,48 +21,15 @@ export function initializeMenu() {
     }
 
     // PLAY BUTTON
-    const playButton = document.getElementById("play-button");
+const playButton = document.getElementById("play-button");
 
-    playButton.addEventListener("click", () => {
-        console.log("Starting DEAD FREIGHT...");
-        showScreen("game-screen");
+playButton.addEventListener("click", () => {
 
-        // Temporary opening screen until the brig is implemented.
-        document.getElementById("scene-container").innerHTML = `
-            <div style="
-                display: flex;
-                width: 100%;
-                height: 100%;
-                justify-content: center;
-                align-items: center;
-                flex-direction: column;
-                background: #090d11;
-                color: #e5e5e5;
-                font-family: monospace;
-                text-align: center;
-            ">
-                <h1 style="letter-spacing: 8px;">DEAD FREIGHT</h1>
-                <p style="margin-top: 20px; color: #89939c;">
-                    INITIALIZING SHIP SYSTEMS...
-                </p>
-                <p style="margin-top: 10px; color: #a52e2e;">
-                    BRIG ENVIRONMENT COMING SOON
-                </p>
-                <button id="return-menu" style="
-                    margin-top: 35px;
-                    padding: 12px 30px;
-                    background: #8f2727;
-                    color: white;
-                    border: none;
-                    cursor: pointer;
-                ">RETURN TO MENU</button>
-            </div>
-        `;
+    showScreen("game-screen");
 
-        document.getElementById("return-menu").addEventListener("click", () => {
-            showScreen("main-menu");
-        });
-    });
+    startGame();
+
+});
 
     // SETTINGS
     document.getElementById("settings-button").addEventListener("click", () => {

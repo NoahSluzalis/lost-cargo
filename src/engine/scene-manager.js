@@ -2,31 +2,50 @@ let currentScene = null;
 
 export function loadScene(scene) {
 
-    const sceneContainer = document.getElementById("scene-container");
+    console.log("Loading scene:", scene);
 
     currentScene = scene;
 
+    const sceneContainer = document.getElementById("scene-container");
+
     sceneContainer.innerHTML = "";
 
-    const background = document.createElement("img");
-
-    background.classList.add("scene-background");
-    background.alt = scene.name;
-    background.draggable = false;
+    const background = new Image();
 
     background.onload = () => {
-        console.log("Background loaded successfully.");
+
+        console.log("IMAGE LOADED SUCCESSFULLY");
+
+        sceneContainer.style.cssText = `
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            display: block;
+            z-index: 9999;
+            background: red;
+        `;
+
+        background.style.cssText = `
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 1;
+            visibility: visible;
+        `;
+
+        sceneContainer.appendChild(background);
     };
 
     background.onerror = () => {
-        console.error("Failed to load background:", scene.background);
+
+        console.error("IMAGE FAILED:", background.src);
+
+        alert("Image failed to load: " + background.src);
     };
 
     background.src = scene.background;
-
-    sceneContainer.appendChild(background);
-
-    console.log("Loaded scene:", scene.name);
 }
 
 export function getCurrentScene() {

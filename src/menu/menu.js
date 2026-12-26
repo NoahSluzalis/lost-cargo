@@ -1,3 +1,5 @@
+import { loadBrig } from "../scenes/brig.js";
+
 export function initializeMenu() {
 
     const screens = document.querySelectorAll(".screen");
@@ -25,13 +27,10 @@ playButton.addEventListener("click", () => {
 
     showScreen("game-screen");
 
-    const sceneContainer = document.getElementById("scene-container");
+    loadBrig();
 
-    sceneContainer.innerHTML = `
-        <div id="brig-room"></div>
-    `;
+    console.log("Starting DEAD FREIGHT...");
 
-    console.log("Brig loaded successfully.");
 });
 
     // SETTINGS

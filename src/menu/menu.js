@@ -32,7 +32,6 @@ playButton.addEventListener("click", () => {
     `;
 
     console.log("Brig loaded successfully.");
-
 });
 
     // SETTINGS

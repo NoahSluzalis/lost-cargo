@@ -1,5 +1,3 @@
-import { startGame } from "../engine/game.js";
-
 export function initializeMenu() {
 
     const screens = document.querySelectorAll(".screen");
@@ -20,14 +18,20 @@ export function initializeMenu() {
         }
     }
 
-    // PLAY BUTTON
+   // PLAY BUTTON
 const playButton = document.getElementById("play-button");
 
 playButton.addEventListener("click", () => {
 
     showScreen("game-screen");
 
-    startGame();
+    const sceneContainer = document.getElementById("scene-container");
+
+    sceneContainer.innerHTML = `
+        <div id="brig-room"></div>
+    `;
+
+    console.log("Brig loaded successfully.");
 
 });
 

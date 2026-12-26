@@ -1,8 +1,7 @@
 #game-screen {
-    position: relative;
-    width: 100vw;
-    height: 100vh;
-    background: black;
+    width: 100%;
+    height: 100%;
+    background-color: black;
     overflow: hidden;
 }
 
@@ -13,24 +12,22 @@
     overflow: hidden;
 }
 
-.scene-background {
+#brig-room {
     position: absolute;
     inset: 0;
 
     width: 100%;
     height: 100%;
 
-    object-fit: cover;
-    object-position: center;
+    background-image: url("../assets/images/rooms/brig/brig-room.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 
-    user-select: none;
-    pointer-events: none;
-
-    animation: sceneFadeIn 2s ease-in-out;
+    animation: fadeIn 2s ease-in-out;
 }
 
-@keyframes sceneFadeIn {
-
+@keyframes fadeIn {
     from {
         opacity: 0;
     }
@@ -38,5 +35,4 @@
     to {
         opacity: 1;
     }
-
 }
